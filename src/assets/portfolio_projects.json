@@ -1,0 +1,124 @@
+[
+    {
+        "title": "Computational Engineering of PETase (6EQE) for Enhanced Thermal Stability",
+        "slug": "computational-engineering-of-petase-6eqe-for-enhanced-thermal-stability",
+        "tagline": "A Hybrid AI-Physics Pipeline: Leveraging Graph Neural Networks (GNN) and Normal Mode Analysis to engineer a heat-resistant variant of the plastic-eating enzyme, PETase.",
+        "category": [
+            "AI",
+            "BIOTECH"
+        ],
+        "visibility": "Public",
+        "status": "Maintained",
+        "is_favorite": true,
+        "role": "AI Engineer",
+        "cover_img": "http://localhost:8000/uploads/fbe9422a-251c-4f3e-8b0b-9742b7a170bf.jpg",
+        "live_url": null,
+        "tools": [
+            "Python",
+            "GNN"
+        ],
+        "media_urls": [
+            "http://localhost:8000/uploads/d152c50c-49a7-4bec-a0d2-dc0f3ec62526.png"
+        ],
+        "id": "c0ce55f0-0059-4c3f-af1f-24a3cfc9b216",
+        "portfolio_content": "## Summary\n\nPlastic pollution is one of the most critical environmental challenges of our time. The enzyme **PETase** (*Ideonella sakaiensis*, PDB: **6EQE**) has the unique ability to degrade PET plastic, but it suffers from **low thermal stability**, limiting its industrial application.\n\nThis project employs a cutting-edge computational pipeline combining **Generative AI** and **Biophysical Simulations** to discover single-point mutations that significantly enhance the thermodynamic stability ($\\Delta\\Delta G$) of PETase, aiming to make it viable for large-scale plastic recycling.\n\n---\n## Background & Motivation\n\nWhile PETase can break down Polyethylene Terephthalate (PET), it becomes unstable at temperatures above **30°C**. However, efficient industrial degradation requires temperatures near the glass transition temperature of PET (~65°C).\n\n\n\n**Objective:**\nTo develop an *in silico* pipeline capable of screening thousands of potential mutations to identify variants that are **thermodynamically stable** at higher temperatures without compromising the catalytic triad (**S160, D206, H237**).\n\n---\n\n## Methodology: The Hybrid Pipeline\n\nWe employed a multi-stage filtering process to ensure high-confidence predictions:\n\n1.  **Candidate Generation (Generative AI):**\n    * Utilized **Graph Neural Networks (GNN)** trained on protein micro-environments to predict geometrically optimal mutations for the 6EQE structure.\n    * *Exclusion Criteria:* Active sites (S160, D206, H237) are masked to preserve catalytic function.\n2.  **Structural Validation (Folding AI):**\n    * Deployed **ESMFold (Meta AI)** to predict the 3D structure of mutant sequences.\n    * *Metric:* **pLDDT ≈ 0.90** (Ensures structural integrity).\n3.  **Thermodynamic Validation (Physics-Based):**\n    * Performed **Normal Mode Analysis (NMA)** using **DynaMut2** to calculate Gibbs Free Energy changes ($\\Delta\\Delta G$).\n    * *Metric:* Positive $\\Delta\\Delta G$ indicates increased stability / rigidity.\n\n---\n\n## Results & Analysis\n\nOut of the AI-generated candidates, rigorous physics-based validation identified **4 stabilizing variants**.\n\n| Rank | Mutation | $\\Delta\\Delta G$ (kcal/mol) | pLDDT | Status | Potential Mechanism |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **1** | **N184S** | **+0.47** | **0.90** | **🔥🔥 Super Stable** | **Steric Optimization** (Bulky Polar $\\to$ Small Polar) |\n| 2 | D158S | +0.37 | 0.89 | ✅ Stabilising | Electrostatic Relief (Negative $\\to$ Neutral) |\n| 3 | L89D | +0.29 | 0.90 | ✅ Stabilising | Surface Solubility Improvement |\n| 4 | S179D | +0.06 | 0.90 | ✅ Stabilising | New Salt Bridge Potential |\n\n### 🧬 Molecular Insights\n* **Winner (N184S):** The substitution of Asparagine (N) with the smaller Serine (S) at position 184 likely relieves local steric tension while maintaining the ability to form hydrogen bonds with the solvent or backbone.\n* **Runner Up (D158S):** Similar to results seen in other proteases, replacing a negatively charged Aspartate (D) with a neutral Serine (S) reduces electrostatic repulsion on the enzyme's surface.\n\n---",
+        "created_at": "2026-10-24T14:00:09.861305Z",
+        "last_updated_at": "2026-10-25T12:55:08.422914Z"
+    },
+    {
+        "title": "ThabReader",
+        "slug": "thabreader",
+        "tagline": "Your personal, local-first EPUB & PDF library synced directly from Google Drive—100% offline-capable, private, and serverless.",
+        "category": [
+            "Web App"
+        ],
+        "visibility": "Public",
+        "status": "Active",
+        "is_favorite": false,
+        "role": "Full Stack Developer",
+        "cover_img": "http://localhost:8000/uploads/9fea66e4-db75-4ab2-83ab-959961a949fb_a2d31ee3-511b-4fa0-86fb-6a4af2580790.png",
+        "live_url": "",
+        "tools": [
+            "React",
+            "PWA",
+            "TypeScript"
+        ],
+        "media_urls": [],
+        "id": "aa386179-c4ff-47b1-9231-95d17f3b909c",
+        "portfolio_content": "# ThabReader\n\n## Overview\n**ThabReader** is a client-side Progressive Web App (PWA) for reading EPUB and PDF documents offline, built with direct Google Drive integration. Available at [reader.thabys.my.id](https://reader.thabys.my.id/), it turns a personal Google Drive `\"Books\"` folder into an offline-capable reading shelf with persistent progress tracking, multi-theme display modes, and cross-book highlight management—without relying on a backend server or third-party cloud database.\n\n## The Problem\nMost web-based e-readers fall into one of two traps: they either require uploading personal books to a third-party server (creating privacy trade-offs and storage limits), or they rely on basic browser PDF viewers that break on image-based scans, lose reading positions on reload, and lack proper dark/OLED themes for night reading. Additionally, running a serverless Drive-synced reader introduces real-world browser constraints around OAuth token handling, client-side PDF/EPUB rendering performance, and Google OAuth verification requirements.\n\n## Solution & Approach\n- **Zero-Backend, Local-First Storage:** Books are fetched directly from the user's Google Drive via the `drive.readonly` scope and cached locally as binary `Blob` objects inside **IndexedDB** (`idb-keyval`). Reading progress (EPUB CFI locations and PDF page ratios), cover thumbnails, and highlights stay strictly on the user's device.\n- **Dual-Engine Rendering (`epubjs` + `pdfjs-dist`):** \n  - EPUB files render through `epubjs` with dynamic font scaling and injected theme stylesheets.\n  - PDF files render on an HTML5 `<canvas>` via `pdfjs-dist` (configured with local WASM, CMap, and standard font assets) paired with a transparent selectable text layer so both digital and scanned PDFs render reliably and support text highlighting.\n- **Comfort-Focused Reading UX:** Built four calibrated themes—**OLED** (`#000000`), **Sepia** (`#F4ECD8`), **Night** (`#1E293B`), and **Light** (`#D3D3D3`)—alongside adjustable software brightness, flexible page navigation placement (`bottom`, `left`, `right`), and theme-adaptive SVG masking (`mask-image` + `bg-current`) for crisp UI iconography.\n- **Centralized Highlights & Notes:** Users can highlight passages, attach notes, filter quotes globally across all downloaded books, and jump directly back to the exact EPUB CFI range or PDF page.\n- **OAuth & Production Readiness:** Implemented resilient Google Identity Services (GIS) script auto-loading, build-time environment variable injection via Vite `define`, and public `/privacy` and `/terms` routes compliant with the *Google API Services User Data Policy*.\n\n## Impact & Results\n- **100% Offline Availability:** Once synced from Google Drive, books, covers, and annotations load instantaneously with zero network dependency and zero server hosting cost.\n- **Reliable PDF & EPUB Parity:** Eliminated blank-page rendering on non-standard and scanned PDFs while keeping real-time percentage progress synchronized between the reader view and library cards.\n- **Privacy by Architecture:** Access tokens remain strictly in volatile browser memory during active sessions, and all user files stay under local browser control.",
+        "created_at": "2026-11-29T09:34:22.245739Z",
+        "last_updated_at": "2026-12-01T12:17:38.483663Z"
+    },
+    {
+        "title": "Vocab Flashcard",
+        "slug": "vocab-flashcard",
+        "tagline": "Build, hear, and master your personal English vocabulary in real time.",
+        "category": [
+            "Web App"
+        ],
+        "visibility": "Public",
+        "status": "Active",
+        "is_favorite": false,
+        "role": "Full Stack Developer",
+        "cover_img": "http://localhost:8000/uploads/9fea66e4-db75-4ab2-83ab-959961a949fb_5c5fc0ce-4d9d-4c2a-be2f-622512f687f2.png",
+        "live_url": "",
+        "tools": [],
+        "media_urls": [],
+        "id": "ff0bf907-b4f8-4793-aa87-a2fd2f97c6c1",
+        "portfolio_content": "## Overview\n**ThabysVOCAB.** is an interactive, cloud-synced vocabulary flashcard web application designed to help language learners build, organize, and actively test their personal word bank. Unlike static word lists or bloated study platforms, it pairs instant real-time storage with tactile 3D flashcards, native browser pronunciation, and multi-modal quiz modes (standard and voice-based) to turn passive word collection into active recall.\n\n## The Problem\nLanguage learners frequently encounter new words while reading, watching media, or conversing, yet existing workflows suffer from major friction:\n- **High capture friction:** Opening heavy flashcard apps or spreadsheets interrupts reading flow, causing learners to skip logging new words.\n- **Duplicate entries:** Without instant feedback, users accidentally re-add words they have already saved.\n- **Passive memorization:** Reading plain text definitions lacks auditory reinforcement and active testing, leading to poor long-term retention.\n\n## Solution & Approach\nTo solve these challenges, the application was built around speed, tactile feedback, and active recall:\n- **Smart Search-to-Create Bar:** A single sticky input handles both real-time filtering and word creation. As the user types, `useMemo` checks for existing matches—displaying an `✓ In Library` badge if found, or revealing a one-click `+ Add New` button with an `✨ New Word` indicator if unique.\n- **Tactile 3D Flashcards & Audio:** Cards feature spring-animated 180-degree 3D flips (`Framer Motion`) separating the target word from its definition and contextual example sentence. Integrated **Web Speech API** (`en-US` at `0.9x` rate) provides instant pronunciation without external audio dependencies.\n- **Multi-Modal Active Recall:** Users can seamlessly transition from browsing their library into full-screen **Quiz Mode** or **Voice Quiz Mode** to test comprehension and speaking confidence.\n- **Distraction-Free UI:** Full Dark/Light theme support, responsive auto-fit CSS Grid layouts, and event propagation isolation ensure smooth interactions across desktop and mobile devices.\n\n## Impact & Results\n- **Zero-Latency Workflow:** Real-time Firestore listeners (`onSnapshot`) eliminate manual page refreshes, reflecting additions and edits instantaneously across sessions.\n- **Lightweight Footprint:** Leveraging native browser Speech Synthesis avoids third-party TTS API costs and network latency.\n- **Key Technical Learnings:** Implementing smooth 3D card flips alongside nested interactive buttons (audio & edit triggers) highlighted the importance of strict event bubbling control (`e.stopPropagation()`) and CSS 3D transform utilities (`preserve-3d`, `backface-hidden`).\n",
+        "created_at": "2026-11-26T06:47:28.729452Z",
+        "last_updated_at": "2026-12-01T12:28:28.290828Z"
+    },
+    {
+        "title": "Link Router",
+        "slug": "link-router",
+        "tagline": "Lightweight Go link shortener & subdomain reverse proxy with an embedded web dashboard, SQLite click tracking, and single-binary deployment.",
+        "category": [
+            "Backend",
+            "Web App"
+        ],
+        "visibility": "Public",
+        "status": "Active",
+        "is_favorite": false,
+        "role": "Full Stack Developer",
+        "cover_img": "",
+        "live_url": "",
+        "tools": [
+            "Go",
+            "SQLite",
+            "HTML",
+            "CSS"
+        ],
+        "media_urls": [],
+        "id": "link-router-go-2026-12-23",
+        "portfolio_content": "## Overview\n**Link Router** is a lightweight, self-hosted Custom Link Shortener and Subdomain Reverse Proxy built in **Go (Golang)** with an embedded web dashboard and SQLite storage. It consolidates link management, basic click analytics, and local/VPS subdomain routing into a single zero-dependency binary—making it ideal for developers running multiple personal web projects on resource-constrained servers.\n\n## The Problem\nWhen deploying or testing multiple side projects, you typically have to juggle two separate setups: a third-party link shortener (with limited custom slugs, tracking lock-in, or privacy trade-offs) and a separate reverse proxy configuration for routing subdomains to local ports. Running heavy runtimes like Node.js or Python alongside a separate database server also adds unnecessary memory overhead and deployment complexity for a simple utility tool.\n\n## Solution & Approach\nTo keep the footprint minimal and the codebase maintainable, the application was designed around Go's standard library and industry-standard project layout:\n* **Standard Go Architecture:** Organized using `cmd/server/` for the entry point, `internal/` (`config`, `database`, `handler`, `model`, `proxy`) for encapsulated business logic, and `web/` for embedded frontend assets.\n* **Host-Based Reverse Proxy Routing:** Uses Go's built-in `httputil.NewSingleHostReverseProxy` to inspect incoming `Host` headers and forward subdomain traffic to targets defined in an external `config.json`—allowing route updates without recompiling.\n* **Zero-Setup Persistence & Non-Blocking Analytics:** Stores links and click events (`referrer`, `device`, `timestamp`) in pure-Go SQLite (`modernc.org/sqlite`, requiring no CGO) with `ON DELETE CASCADE`. Click tracking runs asynchronously in a goroutine so redirects remain fast.\n* **Offline-Proof Embedded Dashboard:** Uses `//go:embed` to bundle `index.html` and a separate vanilla `style.css` directly into the binary. Avoiding external CSS CDNs guarantees the dark-mode dashboard always renders reliably, even offline. It includes summary cards, link creation (custom or random slugs), one-click URL copying, click stats inspection, link deletion, and an active subdomain routes viewer.\n\n## Impact & Results\n* **Single-Binary Deployment & Low Footprint:** Compiles down to one standalone executable containing the API, reverse proxy, and web dashboard—no Node modules, virtual environments, or external database servers required.\n* **Faster Project Routing:** Adding a new subdomain route for another project only requires editing `config.json` and restarting the service.\n* **Key Learnings:** Gained hands-on experience building a first Go application from scratch—covering standard library HTTP routing (`net/http`), reverse proxying, concurrency with goroutines, embedding static assets with `//go:embed`, managing pure-Go SQLite foreign keys (`PRAGMA foreign_keys = ON`), handling VCS stamping during `go build`, and structuring a Go repository with `cmd/` and `internal/`.",
+        "created_at": "2026-12-23T06:25:00.000000Z",
+        "last_updated_at": "2026-12-23T06:25:00.000000Z"
+    },
+    {
+        "title": "POS Ringan",
+        "slug": "pos-ringan",
+        "tagline": "Lightweight Laravel POS & inventory app for SMBs with mobile camera barcode scanning, thermal receipts, profit/loss reports, and multi-role access.",
+        "category": [
+            "Web App"
+        ],
+        "visibility": "Public",
+        "status": "Active",
+        "is_favorite": false,
+        "role": "Full Stack Developer",
+        "cover_img": "",
+        "live_url": "",
+        "tools": [
+            "Laravel",
+            "PHP",
+            "SQLite",
+            "Tailwind CSS",
+            "Alpine.js"
+        ],
+        "media_urls": [],
+        "id": "pos-ringan-laravel-2026-12-23",
+        "portfolio_content": "## Overview\n**POS Ringan** is a lightweight, web-based Point of Sale (POS) and inventory management application built specifically for small businesses and local SMBs (such as grocery stores, mini-markets, and small shops). It enables business owners to record daily sales, scan product barcodes directly using a smartphone camera without purchasing dedicated scanner hardware, print 58mm thermal receipts, and monitor monthly profit and loss reports automatically.\n\nThis project is built as a ready-to-use solution that is fast, easy to run locally or deploy on standard hosting, and secured with multi-role access control separating **Owner** and **Cashier** responsibilities.\n\n## The Problem\nMany small retail businesses still rely on manual notebooks or basic calculators for daily transactions, creating several operational bottlenecks:\n* **Poor inventory visibility:** Owners struggle to track stock levels until items completely run out.\n* **High hardware costs:** Conventional POS systems often require purchasing dedicated USB/wireless barcode scanners and specialized register terminals.\n* **Inaccurate profit calculation:** Business owners frequently mix gross revenue with net profit due to untracked Cost of Goods Sold (HPP) per transaction and missing operational expense logs.\n* **Lack of data security:** Without role separation, cashiers can view profit margins or freely modify stock quantities.\n\n## Solution & Approach\nTo keep the application fast, maintainable, and cost-effective for local businesses, I adopted a **zero-bundler** frontend approach paired with **Laravel 13**:\n* **Lightweight Tech Stack:** Powered by **Laravel 13** and **SQLite** (easy single-file backups, seamlessly switchable to MySQL via `.env`). The UI combines **Blade**, **Tailwind CSS**, and **Alpine.js** for reactive cart management and modal-based product editing.\n* **Mobile Camera Barcode Scanner:** Integrated `html5-qrcode` with `useBarCodeDetectorIfSupported` so modern browsers leverage native barcode detection for responsive EAN-13, Code-128, and QR Code scanning, while keeping manual input available as a fallback.\n* **Historical Cost Snapshot:** Each sale records a snapshot of `purchase_price` (HPP) and `selling_price` in `transaction_items`, ensuring future price edits never distort past monthly gross profit reports.\n* **58mm Thermal Receipt Printing:** Uses native CSS `@media print` and `window.print()` so receipts can be printed directly to standard Bluetooth or USB thermal printers without external libraries.\n* **Multi-Role Authorization & CSV Export:** Built lightweight authentication and custom `RoleMiddleware` without heavy third-party packages. **Cashiers** are restricted to checkout and receipt printing, while **Owners** get full access to inventory CRUD, cashier account management, operational expense tracking, and **Excel-ready CSV exports** (with UTF-8 BOM encoding).\n\n## Impact & Results\n* **Lower upfront cost for SMBs:** Local shops can scan barcodes immediately using existing smartphones instead of buying dedicated scanner hardware.\n* **Streamlined monthly reporting:** Revenue, gross profit, operational expenses, and net profit are calculated in real time and exportable to Excel/CSV in one click.\n* **Key Learnings:** Reinforced best practices around storing historical price snapshots in transactional databases, handling browser camera/HTTPS requirements (`getUserMedia`), and designing clean Role-Based Access Control (RBAC) for non-technical client demos.",
+        "created_at": "2026-12-23T06:26:00.000000Z",
+        "last_updated_at": "2026-12-23T06:26:00.000000Z"
+    }
+]
