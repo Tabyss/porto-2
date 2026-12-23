@@ -35,7 +35,7 @@ export default function ContriveSection() {
             // 2. Animasi Parallax untuk Gambar
             const images = gsap.utils.toArray<HTMLImageElement>(".parallax-img");
 
-            images.forEach((img, index) => {
+            images.forEach((img) => {
 
                 gsap.fromTo(
                     img,
